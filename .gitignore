@@ -1,6 +1,8 @@
 # Dependencies & Turborepo
 node_modules/
 .turbo/
+package-lock.json
+yarn.lock
 
 # Environment
 .env
