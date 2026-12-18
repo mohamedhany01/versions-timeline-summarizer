@@ -1,0 +1,13 @@
+{
+  "name": "@timeline/api",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "./mvnw spring-boot:run",
+    "build": "./mvnw package -DskipTests",
+    "test": "./mvnw test",
+    "lint": "./mvnw checkstyle:check spotless:check",
+    "format": "./mvnw spotless:apply",
+    "clean": "./mvnw clean"
+  }
+}
