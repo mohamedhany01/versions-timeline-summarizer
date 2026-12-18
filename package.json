@@ -4,11 +4,17 @@
   "packageManager": "pnpm@11.1.3",
   "scripts": {
     "dev": "turbo run dev",
+    "dev:full": "docker compose up -d mongo && pnpm dev",
     "build": "turbo run build",
     "test": "turbo run test",
     "lint": "turbo run lint",
     "format": "turbo run format",
-    "clean": "turbo run clean"
+    "clean": "turbo run clean",
+    "db:up": "docker compose up -d mongo",
+    "db:down": "docker compose stop mongo",
+    "db:reset": "docker compose down -v && docker compose up -d mongo",
+    "db:logs": "docker compose logs -f mongo",
+    "db:shell": "docker compose exec mongo mongosh timeline"
   },
   "devDependencies": {
     "turbo": "2.11.17"
