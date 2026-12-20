@@ -1,0 +1,9 @@
+node_modules/
+**/node_modules/
+.git/
+.turbo/
+**/.turbo/
+apps/api/target/
+apps/ui/.next/
+apps/ui/out/
+*.log
