@@ -6,6 +6,7 @@
     "dev": "./mvnw spring-boot:run",
     "build": "./mvnw package -DskipTests",
     "test": "./mvnw test",
+    "eval": "./mvnw test -Peval",
     "lint": "./mvnw checkstyle:check spotless:check",
     "format": "./mvnw spotless:apply",
     "clean": "./mvnw clean"

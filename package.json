@@ -7,6 +7,7 @@
     "dev:full": "docker compose up -d mongo && pnpm dev",
     "build": "turbo run build",
     "test": "turbo run test",
+    "eval": "turbo run eval",
     "lint": "turbo run lint",
     "format": "turbo run format",
     "clean": "turbo run clean",

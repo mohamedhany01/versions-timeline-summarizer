@@ -13,6 +13,9 @@
       "dependsOn": ["^build"],
       "outputs": []
     },
+    "eval": {
+      "cache": false
+    },
     "lint": {
       "dependsOn": ["^build"],
       "outputs": []

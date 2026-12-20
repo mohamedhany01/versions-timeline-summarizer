@@ -16,4 +16,5 @@ public class AiProperties {
     private String modelName = "qwen4-35b-a3b";
     private double temperature = 0.2;
     private long timeoutSeconds = 120;
+    private int maxVersions = 30;
 }

@@ -1,9 +1,7 @@
 package com.timeline.api.product;
 
-import com.timeline.api.vendor.VendorRepository;
 import com.timeline.api.version.Version;
 import com.timeline.api.version.VersionRepository;
-import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -13,29 +11,18 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-/** REST endpoints for managing products and listing their versions. */
+/** REST endpoints for listing products, their versions, and timeline summaries. */
 @RestController
 @RequestMapping("/api/products")
 @RequiredArgsConstructor
 public class ProductController {
 
     private final ProductRepository productRepository;
-    private final VendorRepository vendorRepository;
     private final VersionRepository versionRepository;
-
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public Product create(@Valid @RequestBody Product product) {
-        if (!vendorRepository.existsById(product.getVendorId())) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Vendor not found: " + product.getVendorId());
-        }
-        product.setId(null);
-        return productRepository.save(product);
-    }
+    private final ProductSummaryService productSummaryService;
 
     @GetMapping
     public List<Product> list(@RequestParam(required = false) String vendorId) {
@@ -58,5 +45,11 @@ public class ProductController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found");
         }
         return versionRepository.findByProductIdOrderByLaunchDateAsc(id);
+    }
+
+    @PostMapping("/{id}/summarize")
+    public SummarizeResponse summarize(
+            @PathVariable String id, @RequestBody(required = false) SummarizeRequest request) {
+        return productSummaryService.summarize(id, request);
     }
 }
