@@ -22,14 +22,13 @@ class AiControllerTest {
 
     @Test
     void helloUsesDefaultPromptWhenOmitted() throws Exception {
-        String defaultPrompt = "Say hello world in one short sentence.";
-        when(aiClient.chat("You are a concise, helpful assistant.", defaultPrompt))
-                .thenReturn("Hello, world from Qwen!");
+        when(aiClient.chat("You are a concise, helpful assistant.", AiController.DEFAULT_PROMPT))
+                .thenReturn("Cairo.");
 
         mockMvc.perform(get("/api/ai/hello"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.prompt").value(defaultPrompt))
-                .andExpect(jsonPath("$.reply").value("Hello, world from Qwen!"));
+                .andExpect(jsonPath("$.prompt").value(AiController.DEFAULT_PROMPT))
+                .andExpect(jsonPath("$.reply").value("Cairo."));
     }
 
     @Test

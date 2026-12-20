@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AiController {
 
     private static final String SYSTEM_PROMPT = "You are a concise, helpful assistant.";
-    private static final String DEFAULT_PROMPT = "What is capital of Egypt?";
+    static final String DEFAULT_PROMPT = "What is capital of Egypt?";
 
     private final AiClient aiClient;
 
