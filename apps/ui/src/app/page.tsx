@@ -1,5 +1,5 @@
-import { HelloWorld } from "@/components/hello-world";
+import { TimelineWorkspace } from "@/components/timeline-workspace";
 
 export default function Home() {
-  return <HelloWorld />;
+  return <TimelineWorkspace />;
 }
